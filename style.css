@@ -1,0 +1,250 @@
+/*
+ * Estilos para o jogo "Show do Dentão".
+ * O design prioriza simplicidade e responsividade. Cores suaves e contrastes
+ * permitem a leitura confortável em diferentes dispositivos.
+ */
+
+/* Paleta de cores */
+:root {
+  --primary: #3a60e7;
+  --primary-dark: #2b4bb6;
+  --secondary: #f0f4fe;
+  --text: #202020;
+  --correct: #4caf50;
+  --incorrect: #e53935;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--secondary);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+header {
+  background-color: var(--primary);
+  color: white;
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.2rem;
+}
+
+header .subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.screen {
+  width: 100%;
+  max-width: 800px;
+  padding: 1.5rem;
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+#start-screen p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.primary-button {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.primary-button:disabled {
+  background-color: var(--primary-dark);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.primary-button:hover:not(:disabled) {
+  background-color: var(--primary-dark);
+}
+
+/* Área do quiz */
+/* Contêiner flexível que agrupa a área de perguntas e o placar */
+#quiz-and-scoreboard {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 2rem;
+  width: 100%;
+}
+
+#main-quiz {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Placar com lista de prêmios inspirado no Show do Milhão */
+#scoreboard {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 6px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  max-width: 200px;
+}
+
+#scoreboard h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+#prize-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+#prize-list li {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--secondary);
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#prize-list li.active {
+  background-color: var(--primary);
+  color: white;
+  font-weight: bold;
+}
+
+/* Ajuste de layout responsivo: placar abaixo do quiz em telas pequenas */
+@media (max-width: 800px) {
+  #quiz-and-scoreboard {
+    flex-direction: column;
+  }
+  #scoreboard {
+    max-width: none;
+    margin-top: 1rem;
+  }
+  #prize-list li {
+    font-size: 0.85rem;
+  }
+}
+
+#progress,
+#score {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+#question-area {
+  background-color: #fff;
+  border-radius: 6px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#question-text {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+#options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.option-button {
+  background-color: #f7f9ff;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.option-button:hover {
+  background-color: #e8ecfc;
+}
+
+.option-button.correct {
+  background-color: var(--correct);
+  color: white;
+  border-color: var(--correct);
+}
+
+.option-button.incorrect {
+  background-color: var(--incorrect);
+  color: white;
+  border-color: var(--incorrect);
+}
+
+/* Tela de resultado */
+#result-screen {
+  text-align: center;
+}
+
+#result-screen h2 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+#result-screen p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* Rodapé com nomes da equipe */
+#footer {
+  width: 100%;
+  background-color: var(--primary-dark);
+  color: white;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  margin-top: auto;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  #question-text {
+    font-size: 1.1rem;
+  }
+  .primary-button {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+  }
+}
