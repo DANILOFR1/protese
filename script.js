@@ -334,6 +334,14 @@ function playNextSound() {
   playTone({ frequency: 440, duration: 0.25, type: 'square' });
 }
 
+// Embaralha elementos de um array in‑place usando o algoritmo de Fisher–Yates
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
 // Inicializa o total de perguntas
 totalQuestionsSpan.textContent = questions.length;
 // Inicializa o placar
@@ -370,8 +378,10 @@ function showQuestion() {
   // Obtém a pergunta atual
   const currentQuestion = questions[currentQuestionIndex];
   questionText.textContent = currentQuestion.question;
-  // Cria botões de alternativa
-  currentQuestion.options.forEach((option, index) => {
+  // Copia e embaralha as alternativas para que a posição da resposta correta varie
+  const shuffledOptions = currentQuestion.options.slice();
+  shuffleArray(shuffledOptions);
+  shuffledOptions.forEach((option) => {
     const button = document.createElement('button');
     button.classList.add('option-button');
     button.textContent = option.text;
