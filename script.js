@@ -11,6 +11,7 @@
 //   { text: 'texto da alternativa', correct: boolean }
 const questions = [
   {
+    // Definição de dentística segundo Nocchi (2007)
     question:
       'Como a dentística é definida de acordo com Nocchi (2007)?',
     options: [
@@ -33,8 +34,9 @@ const questions = [
     ],
   },
   {
+    // Objetivo principal da prótese dentária
     question:
-      'Qual é o objetivo principal da prótese dentária conforme apresentado nos slides?',
+      'Qual é o objetivo principal da prótese dentária?',
     options: [
       {
         text: 'Reconstruir e substituir elementos dentais perdidos, restabelecendo função, saúde e estética oral.',
@@ -55,6 +57,7 @@ const questions = [
     ],
   },
   {
+    // Tipos de tratamentos em dentística restauradora
     question:
       'Quais são os tipos de tratamentos citados em dentística restauradora?',
     options: [
@@ -77,8 +80,9 @@ const questions = [
     ],
   },
   {
+    // Foco da dentística estética
     question:
-      'Qual é o foco da dentística estética conforme os slides?',
+      'Qual é o foco da dentística estética?',
     options: [
       {
         text: 'Tratar questões relacionadas à aparência dos dentes, como clareamento dental, lentes de contato e facetas.',
@@ -99,8 +103,8 @@ const questions = [
     ],
   },
   {
-    question:
-      'O que são facetas dentárias?',
+    // Definição de facetas dentárias
+    question: 'O que são facetas dentárias?',
     options: [
       {
         text: 'Lâminas finas que recobrem a parte frontal dos dentes e podem ser de resina composta ou porcelana.',
@@ -121,6 +125,7 @@ const questions = [
     ],
   },
   {
+    // Tipos de facetas dentárias
     question: 'Quais são os tipos de facetas apresentados?',
     options: [
       {
@@ -142,7 +147,8 @@ const questions = [
     ],
   },
   {
-    question: 'Durante o protocolo clínico para prótese, qual das opções abaixo está incluída nas etapas descritas?',
+    // Etapas do protocolo clínico em prótese
+    question: 'Qual das etapas a seguir faz parte do protocolo clínico para prótese?',
     options: [
       {
         text: 'Anamnese, exame clínico intra e extraoral, diagnósticos e plano de tratamento, preparo dos dentes pilares, moldagem/escaneamento, prova da prótese, ajustes oclusais e estéticos, cimentação e acompanhamento.',
@@ -163,7 +169,9 @@ const questions = [
     ],
   },
   {
-    question: 'No relato de aplicação clínica presente nos slides, qual era a condição da paciente?',
+    // Condição clínica de paciente em um caso de reabilitação com prótese total
+    question:
+      'Em um relato de caso clínico de reabilitação com prótese total, qual era a condição da paciente?',
     options: [
       {
         text: 'Paciente edêntula de 82 anos com instabilidade na prótese inferior.',
@@ -184,8 +192,9 @@ const questions = [
     ],
   },
   {
+    // Motivo pelo qual as facetas são consideradas uma alternativa eficaz na prótese
     question:
-      'Por que as facetas foram consideradas uma alternativa eficaz na conclusão dos slides?',
+      'Por que as facetas são consideradas uma alternativa eficaz na prótese odontológica?',
     options: [
       {
         text: 'Porque unem estética, função e preservação do dente, corrigindo imperfeições de forma minimamente invasiva e proporcionando um sorriso harmônico.',
@@ -206,8 +215,9 @@ const questions = [
     ],
   },
   {
+    // Exemplos de indicações para facetas dentárias
     question:
-      'Quais são exemplos de indicações para facetas, conforme mencionado na conclusão dos slides?',
+      'Quais são exemplos de indicações para facetas dentárias?',
     options: [
       {
         text: 'Dentes manchados ou escurecidos, diastemas, dentes desgastados ou fraturados e pequenas alterações de forma e tamanho.',
@@ -262,6 +272,12 @@ const questionText = document.getElementById('question-text');
 const optionsContainer = document.getElementById('options-container');
 const finalMessage = document.getElementById('final-message');
 const prizeListElement = document.getElementById('prize-list');
+
+// Referência ao botão de eliminação
+const eliminationButton = document.getElementById('eliminate-button');
+
+// Número de eliminações disponíveis por pergunta
+let eliminationCount = 2;
 
 // Inicializa o placar de prêmios no DOM
 function initPrizeBoard() {
@@ -334,6 +350,22 @@ function playNextSound() {
   playTone({ frequency: 440, duration: 0.25, type: 'square' });
 }
 
+// Elimina aleatoriamente uma alternativa incorreta
+function eliminateOption() {
+  // Lista de botões de opções ainda visíveis
+  const buttons = Array.from(optionsContainer.children);
+  // Filtra alternativas incorretas que ainda estão exibidas
+  const incorrectButtons = buttons.filter(
+    (btn) => btn.dataset.correct === 'false' && btn.style.display !== 'none'
+  );
+  if (incorrectButtons.length > 0) {
+    const index = Math.floor(Math.random() * incorrectButtons.length);
+    const buttonToRemove = incorrectButtons[index];
+    // Oculta a alternativa eliminada
+    buttonToRemove.style.display = 'none';
+  }
+}
+
 // Embaralha elementos de um array in‑place usando o algoritmo de Fisher–Yates
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
@@ -346,6 +378,19 @@ function shuffleArray(array) {
 totalQuestionsSpan.textContent = questions.length;
 // Inicializa o placar
 initPrizeBoard();
+
+// Evento de eliminação de alternativas
+eliminationButton.addEventListener('click', () => {
+  // Permite usar a eliminação apenas se ainda houver tentativas
+  if (eliminationCount > 0 && !eliminationButton.disabled) {
+    eliminateOption();
+    eliminationCount--;
+    eliminationButton.textContent = `Eliminar alternativa (${eliminationCount})`;
+    if (eliminationCount <= 0) {
+      eliminationButton.disabled = true;
+    }
+  }
+});
 
 // Inicia o jogo ao clicar no botão inicial
 startButton.addEventListener('click', () => {
@@ -389,6 +434,13 @@ function showQuestion() {
     button.addEventListener('click', selectOption);
     optionsContainer.appendChild(button);
   });
+
+  // Reinicia a contagem de eliminações e estado do botão
+  eliminationCount = 2;
+  if (eliminationButton) {
+    eliminationButton.disabled = false;
+    eliminationButton.textContent = `Eliminar alternativa (${eliminationCount})`;
+  }
 }
 
 // Trata a seleção de uma alternativa
@@ -412,12 +464,20 @@ function selectOption(event) {
     score++;
     currentScoreSpan.textContent = score;
     playCorrectSound();
+    // Desabilita eliminação após responder corretamente
+    if (eliminationButton) {
+      eliminationButton.disabled = true;
+    }
   }
   else {
     playWrongSound();
     // Se errar, encerra o jogo imediatamente após exibir o feedback
     // Desabilita botão de próxima pergunta para evitar continuidade
     nextButton.disabled = true;
+    // Desabilita eliminação após responder incorretamente
+    if (eliminationButton) {
+      eliminationButton.disabled = true;
+    }
     // Aguarda um curto intervalo para permitir que o som seja ouvido
     setTimeout(() => {
       showResults();

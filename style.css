@@ -89,6 +89,36 @@ header .subtitle {
   background-color: var(--primary-dark);
 }
 
+/* Botão secundário para funções como eliminação de opções */
+.secondary-button {
+  background-color: #fff;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background-color: var(--secondary);
+  color: var(--primary-dark);
+}
+
+.secondary-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Agrupa os botões de ação lado a lado */
+.actions {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
 /* Área do quiz */
 /* Contêiner flexível que agrupa a área de perguntas e o placar */
 #quiz-and-scoreboard {
